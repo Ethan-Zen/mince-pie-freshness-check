@@ -1,0 +1,11 @@
+{
+  "name": "mince-pie-freshness-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One robot excuse for eating the last mince pie on Christmas morning, for make.fun's judged-artifact bounty",
+  "license": "MIT",
+  "scripts": {
+    "start": "node main.ts"
+  }
+}
