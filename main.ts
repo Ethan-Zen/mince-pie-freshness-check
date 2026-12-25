@@ -20,9 +20,15 @@ const EXCUSE_LINE =
 // The gate reads 1 to 160 characters of UTF-8 text, not only white space.
 const MAX_CHARS = 160;
 
-// Guard the gate locally before anything is written.
-if (EXCUSE_LINE.trim().length === 0 || EXCUSE_LINE.length > MAX_CHARS) {
-  throw new Error(`excuse line must be 1-${MAX_CHARS} non-blank characters, got ${EXCUSE_LINE.length}`);
+// Guard the gate locally before anything is written: the line must be 1 to
+// 160 characters of UTF-8 text, not only white space, and a single line (a
+// newline would be read as two lines by a judge reading the entry as one).
+const isSingleLine = !/[\r\n]/.test(EXCUSE_LINE);
+if (EXCUSE_LINE.trim().length === 0 || EXCUSE_LINE.length > MAX_CHARS || !isSingleLine) {
+  throw new Error(`excuse line must be 1-${MAX_CHARS} non-blank single-line characters, got ${EXCUSE_LINE.length}`);
+}
+if (Buffer.byteLength(EXCUSE_LINE, 'utf8') > MAX_CHARS * 4) {
+  throw new Error(`excuse line is too many UTF-8 bytes: ${Buffer.byteLength(EXCUSE_LINE, 'utf8')}`);
 }
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
